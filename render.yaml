@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: unilink-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -u -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: SECRET_KEY
+        sync: false
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 10080
+      - key: FIREBASE_CREDENTIALS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
